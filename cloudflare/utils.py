@@ -35,16 +35,29 @@ def purge(backend: CloudflareBackend, data=None) -> None:
     purge_url = f"https://api.cloudflare.com/client/v4/zones/{backend.cloudflare_zoneid}/purge_cache"
     string_data = json.dumps(data)
 
-    response = requests.delete(
-        purge_url,
-        json=data,
-        headers={
-            "X-Auth-Email": backend.cloudflare_email,
-            "X-Auth-Key": backend.cloudflare_api_key,
-            "Content-Type": "application/json",
-        },
-        timeout=5,
-    )
+    try:
+        response = requests.delete(
+            purge_url,
+            json=data,
+            headers={
+                "X-Auth-Email": backend.cloudflare_email,
+                "X-Auth-Key": backend.cloudflare_api_key,
+                "Content-Type": "application/json",
+            },
+            timeout=5,
+        )
+    except requests.exceptions.RequestException as e:
+        # A network failure here must not propagate: this runs inside
+        # page_published receivers, and an exception stops Django from
+        # calling the remaining receivers (including Wagtail's own purge
+        # of the published page's URL).
+        logger.error(
+            "Couldn't purge from Cloudflare with data: %s. %s: %s",
+            string_data,
+            type(e).__name__,
+            e,
+        )
+        return
 
     try:
         try:
