@@ -116,5 +116,5 @@ def purge_urls_from_cache(urls: Iterable, backend: CloudflareBackend) -> None:
 
 @for_every_cloudflare_backend
 def purge_all_from_cache(backend: CloudflareBackend) -> None:
-    "Purge an entire zone"
-    purge(backend=backend)
+    "Purge everything from an entire zone"
+    purge(backend=backend, data={"purge_everything": True})
