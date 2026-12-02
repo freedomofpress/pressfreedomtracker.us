@@ -39,6 +39,8 @@
 	text-align: right;
 	margin-top: 2rem;
 	margin-bottom: 3px;
+
+	.btn + .btn { margin-left: 1rem; }
 }
 
 .homepage-section--gray {
