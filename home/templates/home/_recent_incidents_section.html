@@ -13,5 +13,10 @@
 {% endwith %}
 
 <div class="homepage-section-actions">
+	{% spaceless %}
+	{% if category_qs %}
+		<a href="{% pageurl search_page %}?{{ category_qs }}" class="btn btn-primary">Go to all incidents in this category</a>
+	{% endif %}
 	<a href="{% pageurl search_page %}" class="btn btn-primary">{{ more_label|default:"Go to Incidents Database" }}</a>
+	{% endspaceless %}
 </div>
