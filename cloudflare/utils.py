@@ -8,10 +8,25 @@ import requests
 import structlog
 
 
-__all__ = ["purge_all_from_cache", "purge_tags_from_cache", "purge_urls_from_cache"]
+__all__ = [
+    "has_cloudflare_backend",
+    "purge_all_from_cache",
+    "purge_tags_from_cache",
+    "purge_urls_from_cache",
+]
 
 
 logger = structlog.get_logger("wagtail.frontendcache")
+
+
+def has_cloudflare_backend(backend_settings=None, backends=None) -> bool:
+    """Whether any Cloudflare frontend cache backend is configured"""
+    return any(
+        isinstance(backend, CloudflareBackend)
+        for backend in get_backends(
+            backend_settings=backend_settings, backends=backends
+        ).values()
+    )
 
 
 def for_every_cloudflare_backend(func: callable) -> callable:

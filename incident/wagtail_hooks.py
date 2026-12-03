@@ -4,6 +4,7 @@ from wagtail import hooks
 from wagtail.admin.menu import Menu, MenuItem, SubmenuMenuItem
 from wagtail.admin.viewsets.model import ModelViewSetGroup
 
+from cloudflare.wagtail_hooks import CachePurgeMenuItem
 from common.wagtail_hooks import CommonTagAdmin, MergeAdmin
 from incident.models import (
     Charge,
@@ -66,6 +67,7 @@ def register_tools_menu_item():
     legal_order_import_item = MenuItem(
         "Import Legal Orders",
         reverse("import_legal_orders:show_form"),
+        order=20,
         classname="icon icon-table",
     )
     mc_groups_item = MenuItem(
@@ -74,11 +76,17 @@ def register_tools_menu_item():
         classname="icon icon-mail",
         order=10,
     )
+    cache_purge_item = CachePurgeMenuItem(
+        "Cache purge",
+        reverse("cache_purge"),
+        order=30,
+    )
 
     submenu = Menu(
         items=[
             legal_order_import_item,
             mc_groups_item,
+            cache_purge_item,
         ],
     )
     return SubmenuMenuItem("Tools", submenu, icon_name="code", order=10000)
