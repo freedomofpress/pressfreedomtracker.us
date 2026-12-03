@@ -696,9 +696,9 @@ filetype==1.2.0 \
 fpf-wagtail-common @ https://github.com/freedomofpress/fpf-wagtail-common/releases/download/v0.4.0/fpf_wagtail_common-0.4.0-py3-none-any.whl \
     --hash=sha256:47e7b0203c9b439f4310791575a891c4986f1e407c394e4bef881adac3ba4197
     # via -r requirements.txt
-google-api-core==2.40.0 \
-    --hash=sha256:4b9e0a80024c269ae173136d5439f4ed284651d6e5e2773ba5c694f481f9c0f4 \
-    --hash=sha256:ebee7d1b138b5362beecec260e6e8988ac97346562c7382ccb6f0ad8435c599f
+google-api-core==2.44.0 \
+    --hash=sha256:5ab9a396965c1227d7dea4581e562b7018aa2bca96d2de0be5eb70dc9c8ab3a1 \
+    --hash=sha256:8cb9ad8af28de9bc75121686d69b697ce0937e21fad2ad80c9a7e89f22b26e1f
     # via
     #   -r requirements.txt
     #   google-api-python-client
