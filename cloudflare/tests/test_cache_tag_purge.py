@@ -50,7 +50,7 @@ class TestCacheTags(TestCase):
         purge_all_from_cache()
         requests_delete.assert_called_with(
             "https://api.cloudflare.com/client/v4/zones/CLOUDFLARE_FAKE_ZONE/purge_cache",
-            json={},
+            json={"purge_everything": True},
             headers={
                 "X-Auth-Email": "CLOUDFLARE_FAKE_EMAIL",
                 "Content-Type": "application/json",
@@ -97,7 +97,7 @@ class LoggingTestCase(TestCase):
         delete_mock.return_value.json.return_value = {"success": True}
         purge_all_from_cache()
         logger_mock.info.assert_called_once_with(
-            "Purged from CloudFlare with data: %s", "{}"
+            "Purged from CloudFlare with data: %s", '{"purge_everything": true}'
         )
 
     def test_log__http_ok__cf_error(self, logger_mock, delete_mock):
@@ -113,7 +113,7 @@ class LoggingTestCase(TestCase):
         purge_all_from_cache()
         logger_mock.error.assert_called_once_with(
             "Couldn't purge from Cloudflare with data: %s. Cloudflare errors '%s'",
-            "{}",
+            '{"purge_everything": true}',
             "Cloudflare doesn't like you 😡",
         )
 
@@ -129,7 +129,7 @@ class LoggingTestCase(TestCase):
         purge_all_from_cache()
         logger_mock.error.assert_called_once_with(
             "Couldn't purge from Cloudflare with data: %s. HTTPError: %d %s",
-            "{}",
+            '{"purge_everything": true}',
             500,
             "something happened",
         )
@@ -144,6 +144,6 @@ class LoggingTestCase(TestCase):
         purge_all_from_cache()
         logger_mock.error.assert_called_once_with(
             "Couldn't purge from Cloudflare with data: %s. InvalidURL: %s",
-            "{}",
+            '{"purge_everything": true}',
             "something happened",
         )
