@@ -629,9 +629,9 @@ django-webpack-loader==3.2.4 \
     --hash=sha256:0a253113ea6b150403cd2de802e732872c1d5e3185f0ad4a7fac673c00ae5af2 \
     --hash=sha256:a9d345746ae4d0700b9a86a7f0683ab8282c56a3a32736070f27ad658a9bfcb2
     # via -r requirements.txt
-django-widget-tweaks==1.5.1 \
-    --hash=sha256:084acc9eeb5a3208f2670522de6284287973e54d54488ce6d402f4b99bc5f452 \
-    --hash=sha256:3f5080f8365740fc1c14607498c975cbfed896dd0c40e1b563095716ee31e3b5
+django-widget-tweaks==1.6.0 \
+    --hash=sha256:499d0f48958b14f0bfbd862467c71681e4dfc815de97069a5b6e8002fabca074 \
+    --hash=sha256:4c53824ae0b44f89c0a0011eada8d656647384c0dd34ba96663e47b4bd6dadbd
     # via -r requirements.txt
 djangorestframework==3.18.2 \
     --hash=sha256:8249bad7715eb37274ce5820fc5d9fd786b7579806589565f52a71c02b35f54b \
