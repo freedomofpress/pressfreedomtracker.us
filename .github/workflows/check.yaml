@@ -101,7 +101,7 @@ jobs:
           persist-credentials: false
 
       - name: Install just
-        uses: taiki-e/install-action@1e29709c0ec63babbe8f266397a465f29a825f91 # v2.87.31
+        uses: taiki-e/install-action@893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e # v2.90.10
         with:
           tool: just
 
@@ -150,7 +150,7 @@ jobs:
             stack: true
     steps:
       - name: Install Docker
-        uses: docker/setup-docker-action@v5.6.0
+        uses: docker/setup-docker-action@v5.7.0
         with:
           version: ${{ env.VERSION_DOCKER }}
 
@@ -196,7 +196,7 @@ jobs:
           docker image tag "$CHARTGEN_IMAGE_URL" localhost/pressfreedomtracker-us-node-chart-pregenerator
 
       - name: Install just
-        uses: taiki-e/install-action@1e29709c0ec63babbe8f266397a465f29a825f91 # v2.87.31
+        uses: taiki-e/install-action@893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e # v2.90.10
         with:
           tool: just
 
@@ -292,7 +292,7 @@ jobs:
       - build-prod-chartgen
     steps:
       - name: Install Docker
-        uses: docker/setup-docker-action@v5.6.0
+        uses: docker/setup-docker-action@v5.7.0
         with:
           version: ${{ env.VERSION_DOCKER }}
 
@@ -361,7 +361,7 @@ jobs:
           preinstalled-runtimes: true
 
       - name: Install Docker
-        uses: docker/setup-docker-action@v5.5.0
+        uses: docker/setup-docker-action@v5.7.0
         with:
           version: ${{ env.VERSION_DOCKER }}
 
@@ -401,7 +401,7 @@ jobs:
           rm -rf "$RUNNER_TEMP/images"
 
       - name: Install just
-        uses: taiki-e/install-action@e407f7bafb71fd004bc5c2da3032e5470cbb6ef0 # v2.87.24
+        uses: taiki-e/install-action@893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e # v2.90.10
         with:
           tool: just
 
