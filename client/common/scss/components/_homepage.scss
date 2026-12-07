@@ -36,11 +36,25 @@
 }
 
 .homepage-section-actions {
-	text-align: right;
+	display: flex;
+	justify-content: flex-end;
+	gap: 1rem;
 	margin-top: 2rem;
 	margin-bottom: 3px;
 
-	.btn + .btn { margin-left: 1rem; }
+	@include responsive.mobile-down {
+		flex-direction: column;
+		align-items: flex-end;
+		gap: 0;
+
+		.btn + .btn {
+			margin-top: -3px;
+		}
+
+		.btn:focus {
+			z-index: 1;
+		}
+	}
 }
 
 .homepage-section--gray {
