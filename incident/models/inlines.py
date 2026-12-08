@@ -143,7 +143,11 @@ class LegalOrder(ClusterableModel):
         info = self.get_information_requested_display()
         order_type = self.get_order_type_display()
 
-        return f"{order_type} for {info} ({status}{date_text})"
+        parts = [order_type]
+        if self.information_requested:
+            parts.append(f"for {info}")
+        parts.append(f"({status}{date_text})")
+        return " ".join(parts)
 
 
 class LegalOrderUpdate(Orderable):
