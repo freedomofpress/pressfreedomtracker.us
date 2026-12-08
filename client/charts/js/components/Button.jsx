@@ -16,6 +16,8 @@ export default function Button({
 }) {
 	const [hovered, setHovered] = React.useState(false);
 	const [tooltipPosition, setTooltipPosition] = React.useState({ x: 0, y: 0 });
+	const tooltipId = React.useId();
+	const tooltipShown = hovered && !selectable && tooltipIfUnselectable;
 
 	const updateTooltipPosition = (MouseEvent) => {
 		setTooltipPosition({ x: MouseEvent.clientX, y: MouseEvent.clientY });
@@ -23,8 +25,9 @@ export default function Button({
 
 	return (
 		<>
-			{hovered && !selectable && tooltipIfUnselectable && (
+			{tooltipShown && (
 				<Tooltip
+					id={tooltipId}
 					x={tooltipPosition.x}
 					y={tooltipPosition.y}
 					content={
@@ -56,6 +59,7 @@ export default function Button({
 				<button
 					className="btn btn-bordered"
 					disabled={!selectable}
+					aria-describedby={tooltipShown ? tooltipId : undefined}
 					style={{
 						marginBottom: 3,
 						backgroundColor:

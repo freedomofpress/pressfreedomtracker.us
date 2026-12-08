@@ -34,7 +34,7 @@ test("an unselectable button is disabled and ignores clicks", () => {
 	expect(onClick).not.toHaveBeenCalled();
 });
 
-test("an unselectable button still shows its tooltip on hover", () => {
+test("an unselectable button is described by its tooltip while hovered", () => {
 	render(
 		<Button
 			label="test"
@@ -44,9 +44,13 @@ test("an unselectable button still shows its tooltip on hover", () => {
 			tooltipIfUnselectable="No incidents"
 		/>,
 	);
-	const wrapper = screen.getByRole("button", { name: "test" }).parentElement;
-	fireEvent.mouseEnter(wrapper);
-	expect(screen.getByText("No incidents")).toBeTruthy();
-	fireEvent.mouseLeave(wrapper);
+	const button = screen.getByRole("button", { name: "test" });
+	fireEvent.mouseEnter(button.parentElement);
+	const tooltip = document.getElementById(
+		button.getAttribute("aria-describedby"),
+	);
+	expect(tooltip.textContent).toBe("No incidents");
+	fireEvent.mouseLeave(button.parentElement);
 	expect(screen.queryByText("No incidents")).toBeNull();
+	expect(button.hasAttribute("aria-describedby")).toBe(false);
 });
