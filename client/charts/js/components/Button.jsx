@@ -40,27 +40,11 @@ export default function Button({
 					}
 				/>
 			)}
-			<button
-				className="btn btn-bordered"
-				style={{
-					marginBottom: 3,
-					backgroundColor:
-						selected || (hovered && selectable) ? "black" : "white",
-					color:
-						selected || (hovered && selectable)
-							? "white"
-							: selectable
-								? "black"
-								: "grey",
-					cursor: selectable ? "pointer" : "default",
-					minWidth: 50,
-				}}
+			{/* React ignores onMouseEnter and onMouseMove on a disabled button, so
+			disabled tooltip handling lives in a span wrapper */}
+			<span
+				style={{ display: "inline-block" }}
 				onMouseMove={updateTooltipPosition}
-				onClick={() => {
-					if (selectable) {
-						onClick();
-					}
-				}}
 				onMouseEnter={(e) => {
 					updateTooltipPosition(e);
 					setHovered(true);
@@ -69,17 +53,36 @@ export default function Button({
 					setHovered(false);
 				}}
 			>
-				<p
+				<button
+					className="btn btn-bordered"
+					disabled={!selectable}
 					style={{
-						margin: 0,
-						fontFamily: textStyle.fontFamily,
-						fontSize: textStyle.fontSize,
-						fontWeight: textStyle.fontWeight,
+						marginBottom: 3,
+						backgroundColor:
+							selected || (hovered && selectable) ? "black" : "white",
+						color:
+							selected || (hovered && selectable)
+								? "white"
+								: selectable
+									? "black"
+									: "grey",
+						cursor: selectable ? "pointer" : "default",
+						minWidth: 50,
 					}}
+					onClick={onClick}
 				>
-					{label}
-				</p>
-			</button>
+					<p
+						style={{
+							margin: 0,
+							fontFamily: textStyle.fontFamily,
+							fontSize: textStyle.fontSize,
+							fontWeight: textStyle.fontWeight,
+						}}
+					>
+						{label}
+					</p>
+				</button>
+			</span>
 		</>
 	);
 }
