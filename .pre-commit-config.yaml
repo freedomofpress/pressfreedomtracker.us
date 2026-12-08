@@ -39,7 +39,7 @@ repos:
         files: '^(.*/)?[^/]*compose[^/]*\.ya?ml$'
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.0
+    rev: v0.17.6
     hooks:
       - id: ruff-check
         args: [--fix]
@@ -61,7 +61,7 @@ repos:
         files: '^client/common/icons/'
 
   - repo: https://github.com/thibaudcolas/pre-commit-stylelint
-    rev: v17.16.0
+    rev: v18.1.0
     hooks:
       - id: stylelint
         files: \.scss$
@@ -70,22 +70,22 @@ repos:
           - stylelint-config-standard-scss
 
   - repo: https://github.com/pre-commit/mirrors-eslint
-    rev: v9.39.1
+    rev: v10.15.0
     hooks:
       - id: eslint
         files: \.(jsx?|mjs)$ # *.js, *.jsx, *.mjs
         types: [file]
         additional_dependencies:
-          - eslint@9.39.5
-          - '@eslint/js@9.39.5'
+          - eslint@10.15.0
+          - '@eslint/js@10.0.1'
           - eslint-plugin-import@2.32.0
           - eslint-plugin-jsx-a11y@6.10.2
           - eslint-plugin-react@7.37.5
           - eslint-plugin-react-hooks@7.1.1
-          - globals@17.13.0
+          - globals@17.14.0
 
   - repo: https://github.com/JoC0de/pre-commit-prettier
-    rev: v3.9.10
+    rev: v3.10.1
     hooks:
       - id: prettier
         files: \.(jsx?|mjs)$
