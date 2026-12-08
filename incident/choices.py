@@ -9,7 +9,7 @@ class LegalOrderTarget(TextChoices):
 
 class LegalOrderType(TextChoices):
     SUBPOENA = "SUBPOENA", "subpoena"
-    ADMINISTRATIVE_SUBPOENA = "ADMINISTRATIVE_SUBPOENA", "adminstrative subpoena"
+    ADMINISTRATIVE_SUBPOENA = "ADMINISTRATIVE_SUBPOENA", "administrative subpoena"
     COURT_ORDER_2703 = "2703", "2703(d) court order"
     ARREST_WARRANT = "ARREST_WARRANT", "arrest warrant"
     SEARCH_WARRANT = "SEARCH_WARRANT", "search warrant"
