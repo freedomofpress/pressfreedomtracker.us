@@ -14,7 +14,7 @@ def delete_links_filters(apps, schema_editor):
 
 class Migration(migrations.Migration):
     dependencies = [
-        ("common", "0121_sitesettings_banner_options"),
+        ("common", "0122_alter_sitesettings_options"),
     ]
 
     operations = [

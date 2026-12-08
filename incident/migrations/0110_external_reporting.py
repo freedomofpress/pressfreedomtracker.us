@@ -12,7 +12,7 @@ import statistics.registry
 
 class Migration(migrations.Migration):
     dependencies = [
-        ("common", "0122_external_reporting"),
+        ("common", "0123_external_reporting"),
         ("incident", "0109_alter_journalist_title"),
         ("wagtaildocs", "0014_alter_document_file_size"),
     ]
