@@ -1,18 +1,23 @@
 version: 2
-updates:
-  - package-ecosystem: 'github-actions'
-    directory: '/'
+
+multi-ecosystem-groups:
+  ci-infrastructure:
     schedule:
       interval: 'weekly'
       day: 'sunday'
+
+updates:
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    multi-ecosystem-group: 'ci-infrastructure'
+    patterns: ['*']
     cooldown:
       default-days: 7
 
   - package-ecosystem: 'pre-commit'
     directory: '/'
-    schedule:
-      interval: 'weekly'
-      day: 'sunday'
+    multi-ecosystem-group: 'ci-infrastructure'
+    patterns: ['*']
     cooldown:
       default-days: 7
     ignore:
@@ -36,6 +41,10 @@ updates:
     cooldown:
       default-days: 7
     open-pull-requests-limit: 30
+    groups:
+      pip-deps:
+        patterns: ['*']
+        update-types: ['minor', 'patch']
     allow:
       - dependency-type: 'all'
     commit-message:
@@ -59,6 +68,10 @@ updates:
     cooldown:
       default-days: 7
     open-pull-requests-limit: 30
+    groups:
+      npm-deps:
+        patterns: ['*']
+        update-types: ['minor', 'patch']
     allow:
       - dependency-type: 'all'
     commit-message:

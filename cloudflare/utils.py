@@ -8,10 +8,25 @@ import requests
 import structlog
 
 
-__all__ = ["purge_all_from_cache", "purge_tags_from_cache", "purge_urls_from_cache"]
+__all__ = [
+    "has_cloudflare_backend",
+    "purge_all_from_cache",
+    "purge_tags_from_cache",
+    "purge_urls_from_cache",
+]
 
 
 logger = structlog.get_logger("wagtail.frontendcache")
+
+
+def has_cloudflare_backend(backend_settings=None, backends=None) -> bool:
+    """Whether any Cloudflare frontend cache backend is configured"""
+    return any(
+        isinstance(backend, CloudflareBackend)
+        for backend in get_backends(
+            backend_settings=backend_settings, backends=backends
+        ).values()
+    )
 
 
 def for_every_cloudflare_backend(func: callable) -> callable:
@@ -35,16 +50,29 @@ def purge(backend: CloudflareBackend, data=None) -> None:
     purge_url = f"https://api.cloudflare.com/client/v4/zones/{backend.cloudflare_zoneid}/purge_cache"
     string_data = json.dumps(data)
 
-    response = requests.delete(
-        purge_url,
-        json=data,
-        headers={
-            "X-Auth-Email": backend.cloudflare_email,
-            "X-Auth-Key": backend.cloudflare_api_key,
-            "Content-Type": "application/json",
-        },
-        timeout=5,
-    )
+    try:
+        response = requests.delete(
+            purge_url,
+            json=data,
+            headers={
+                "X-Auth-Email": backend.cloudflare_email,
+                "X-Auth-Key": backend.cloudflare_api_key,
+                "Content-Type": "application/json",
+            },
+            timeout=5,
+        )
+    except requests.exceptions.RequestException as e:
+        # A network failure here must not propagate: this runs inside
+        # page_published receivers, and an exception stops Django from
+        # calling the remaining receivers (including Wagtail's own purge
+        # of the published page's URL).
+        logger.error(
+            "Couldn't purge from Cloudflare with data: %s. %s: %s",
+            string_data,
+            type(e).__name__,
+            e,
+        )
+        return
 
     try:
         try:
@@ -103,5 +131,5 @@ def purge_urls_from_cache(urls: Iterable, backend: CloudflareBackend) -> None:
 
 @for_every_cloudflare_backend
 def purge_all_from_cache(backend: CloudflareBackend) -> None:
-    "Purge an entire zone"
-    purge(backend=backend)
+    "Purge everything from an entire zone"
+    purge(backend=backend, data={"purge_everything": True})

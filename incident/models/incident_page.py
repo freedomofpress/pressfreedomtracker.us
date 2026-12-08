@@ -377,6 +377,10 @@ class IncidentQuerySet(PageQuerySet):
             "equipment_broken__equipment",
             "equipment_seized__equipment",
             "external_reports__document",
+            models.Prefetch(
+                "legal_orders",
+                queryset=LegalOrder.objects.prefetch_related("updates"),
+            ),
             "politicians_or_public_figures_involved",
             "tags",
             "target_nationality",

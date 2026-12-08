@@ -201,7 +201,10 @@ else:
 # Cloudflare caching
 #
 if os.environ.get("CLOUDFLARE_TOKEN") and os.environ.get("CLOUDFLARE_EMAIL"):
-    INSTALLED_APPS.append("wagtail.contrib.frontend_cache")
+    # Being first means Wagtail purges the published page's own URL before
+    # the project's extra purge handlers run, so a failure in one of those
+    # can't stop the page itself from being purged.
+    INSTALLED_APPS.insert(0, "wagtail.contrib.frontend_cache")
     WAGTAILFRONTENDCACHE = {
         "cloudflare": {
             "BACKEND": "wagtail.contrib.frontend_cache.backends.CloudflareBackend",
