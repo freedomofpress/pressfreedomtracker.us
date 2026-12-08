@@ -2127,9 +2127,9 @@ wagtail==7.4.3 \
     #   wagtail-inventory
     #   wagtail-metadata
     #   wagtail-newsletter
-wagtail-autocomplete==0.12.1 \
-    --hash=sha256:87ae8b42bc67016417e6c108befef84a451bdfe0eb8e9b5e86a9bbdb420bb55d \
-    --hash=sha256:b0e1363f6ffc502287841b02bc8c4959ee5d85ac984fa3a0d203dc3226dec725
+wagtail-autocomplete==1.0.0 \
+    --hash=sha256:78733553759b531c4ce9866ecc5231afb5c314cb1dff0bca1a76070a8daaf0ef \
+    --hash=sha256:c5f53341b9850c80d66acf1234b3f118977adad8befed90505f1a6e21a3d3157
     # via -r requirements.txt
 wagtail-django-recaptcha==2.2.0 \
     --hash=sha256:094a59cbfd9f02d41e9fd0a294fc3e754e5b5fc5da01cc15a8e08007f3ad2f67 \
