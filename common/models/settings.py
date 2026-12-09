@@ -158,6 +158,9 @@ class SiteSettings(BaseSiteSetting):
 
     class Meta:
         verbose_name = "Site Settings"
+        permissions = [
+            ("purge_cache", "Can purge the entire Cloudflare cache"),
+        ]
 
 
 @register_setting
