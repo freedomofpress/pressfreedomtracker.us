@@ -41,4 +41,4 @@ whitenoise
 https://github.com/freedomofpress/fpf-wagtail-common/releases/download/v0.4.0/fpf_wagtail_common-0.4.0-py3-none-any.whl
 
 google-api-python-client
-python-dateutil>=2.9.0
+python-dateutil>=4.0.0
