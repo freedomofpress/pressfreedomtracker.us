@@ -1,0 +1,20 @@
+{% extends "wagtailadmin/base.html" %}
+
+{% block titletag %}Cache purge{% endblock %}
+
+{% block content %}
+	{% block header %}
+		{% include "wagtailadmin/shared/header_with_locale_selector.html" with title="Purge Cache from Cloudflare" icon="rotate" %}
+	{% endblock %}
+	<div class="nice-padding">
+		{% if has_cloudflare_settings %}
+			<p>Warning! This purges everything from the Cloudflare cache for the whole site.</p>
+			<form method="post">
+				{% csrf_token %}
+				<button type="submit" class="button button-secondary">Purge entire cache</button>
+			</form>
+		{% else %}
+			<p>Cloudflare is not configured for this site, so there is no cache to purge.</p>
+		{% endif %}
+	</div>
+{% endblock %}
