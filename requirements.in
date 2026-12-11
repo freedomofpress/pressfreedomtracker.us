@@ -26,7 +26,7 @@ requests>=2.34.2
 structlog
 typogrify
 unittest-xml-reporting
-wagtail-autocomplete>=0.12.1
+wagtail-autocomplete>=1.0.0
 wagtail-django-recaptcha
 wagtail-factories>=4.5.0
 wagtail-honeypot
@@ -41,4 +41,4 @@ whitenoise
 https://github.com/freedomofpress/fpf-wagtail-common/releases/download/v0.4.0/fpf_wagtail_common-0.4.0-py3-none-any.whl
 
 google-api-python-client
-python-dateutil>=2.9.0
+python-dateutil>=4.0.0
