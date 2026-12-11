@@ -25,11 +25,11 @@ from incident.tests.factories import (
     EquipmentBrokenFactory,
     EquipmentFactory,
     EquipmentSeizedFactory,
+    ExternalReportFactory,
     GovernmentWorkerFactory,
     IncidentChargeFactory,
     IncidentChargeWithUpdatesFactory,
     IncidentIndexPageFactory,
-    IncidentLinkFactory,
     IncidentPageFactory,
     IncidentUpdateFactory,
     InstitutionFactory,
@@ -91,11 +91,12 @@ class IncidentExportTestCase(TestCase):
             "authors",
             "updates",
             "categories",
-            "links",
+            "external_reports",
             "equipment_seized",
             "equipment_broken",
             "date",
             "exact_date_unknown",
+            "externally_reported",
             "city",
             "state",
             "body",
@@ -366,7 +367,7 @@ class IncidentExportRowTestCase(TestCase):
             journalist=JournalistFactory(title="Journalist A"),
             institution=InstitutionFactory(title="Institution B"),
         )
-        IncidentLinkFactory(
+        ExternalReportFactory(
             page=incident, title="Link A", url="https://example.com/link"
         )
         IncidentUpdateFactory(
@@ -438,7 +439,7 @@ class IncidentExportRowTestCase(TestCase):
             ),
             ("updates", "(2024-01-05 03:04:05+00:00) Update A"),
             ("categories", "Category A"),
-            ("links", "Link A (https://example.com/link)"),
+            ("external_reports", "Link A (https://example.com/link)"),
             ("equipment_seized", "Camera: count of 2"),
             ("equipment_broken", "Phone: count of 1"),
             ("targeted_journalists", "Journalist A (Institution B)"),
@@ -449,6 +450,7 @@ class IncidentExportRowTestCase(TestCase):
             ("state", "New York (NY)"),
             ("latitude", "None"),
             ("longitude", "None"),
+            ("externally_reported", "False"),
             ("body", ""),
             ("introduction", "Introduction text"),
             ("teaser", "Teaser text"),
