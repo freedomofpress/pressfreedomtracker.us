@@ -3,7 +3,7 @@ from html import unescape
 from django.db import models
 from django.shortcuts import get_object_or_404
 from django.template.defaultfilters import truncatewords
-from django.utils.html import strip_tags
+from django.utils.html import mark_safe, strip_tags
 
 from wagtail import blocks
 from wagtail.admin.panels import (
@@ -254,6 +254,14 @@ class BlogPage(NewsletterPageMixin, MetadataPageMixin, MediaPageMixin, Page):
         help_text="Overrides the newsletter preamble set in the Blog Index Page for this specific Blog Page.",
     )
 
+    newsletter_preview_text = models.CharField(
+        max_length=1000,
+        blank=True,
+        verbose_name="Preview text",
+        help_text="The preview that will be displayed in the inbox of the recipient. "
+        "If left blank, it falls back to the tease text, or else to first text block.",
+    )
+
     hide_newsletter_web_link = models.BooleanField(
         default=False,
         verbose_name="Hide “View this newsletter on pressfreedomtracker.us” banner",
@@ -381,7 +389,8 @@ class BlogPage(NewsletterPageMixin, MetadataPageMixin, MediaPageMixin, Page):
     @classmethod
     def get_newsletter_panels(cls):
         panels = [panel.clone() for panel in super().get_newsletter_panels()]
-        # Place hide web link checkbox at end of list but above send buttons.
+        # Place preview text and hide web link checkbox at end of list but above send buttons.
+        panels.insert(-1, FieldPanel("newsletter_preview_text"))
         panels.insert(-1, FieldPanel("hide_newsletter_web_link"))
         for panel in panels:
             panel.permission = "blog.access_newsletter_tab_blogpage"
@@ -399,11 +408,48 @@ class BlogPage(NewsletterPageMixin, MetadataPageMixin, MediaPageMixin, Page):
         parent = self.get_parent().specific
         return parent.newsletter_preamble
 
+    def get_newsletter_preview_text_padding(self):
+        """Preheader spacing characters from https://parcel.io/blog/preheader-spacing."""
+        return mark_safe("""
+        &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847;
+        &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847;
+        &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847;
+        &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847;
+        &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847;
+        &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847;
+        &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847;
+        &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847;
+        &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847;
+        &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847;
+        &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847;
+        &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847;
+        &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847;
+        &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847;
+        &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847;
+        &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847;
+        &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy;
+        &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy;
+        &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy;
+        &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy;
+        &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy;
+        &nbsp;
+        """)
+
     def get_newsletter_preview_text(self):
-        # Plain-text teaser for the email preheader (mj-preview)
-        preamble = self.get_newsletter_preamble()
-        if preamble:
+        """
+        Returns the newsletter preview text.
+
+        If newsletter_preview_text is set, then return newsletter_preview_text
+        else if preamble text, then use newsletter preamble text
+        else if teaser text, then use stripped tag teaser text
+        else return the truncated body excerpt.
+        """
+        if self.newsletter_preview_text:
+            return self.newsletter_preview_text
+        if preamble := self.get_newsletter_preamble():
             return unescape(strip_tags(preamble)).strip()
+        if teaser_text := self.teaser_text:
+            return unescape(strip_tags(teaser_text)).strip()
         for block in self.body:
             if block.block_type == "text":
                 # Body text isn't written as a teaser, so cap the fallback.
