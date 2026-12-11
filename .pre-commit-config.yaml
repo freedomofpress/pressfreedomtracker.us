@@ -1,8 +1,3 @@
-# Node hooks run on the same Node as the container. Must stay in step with
-# NODE_IMAGE in ci/containers/Containerfile.
-default_language_version:
-  node: 26.10.0
-
 repos:
   - repo: https://github.com/adamchainz/django-upgrade
     rev: 1.33.0
@@ -57,7 +52,7 @@ repos:
       - id: svgo
         name: svgo
         entry: node_modules/.bin/svgo
-        language: node
+        language: unsupported
         types: [svg]
         # Keep in sync with `svg_paths` in the justfile
         files: '^client/common/icons/'
@@ -65,17 +60,17 @@ repos:
       - id: stylelint
         name: stylelint
         entry: node_modules/.bin/stylelint
-        language: node
+        language: unsupported
         files: \.scss$
 
       - id: eslint
         name: eslint
         entry: node_modules/.bin/eslint
-        language: node
+        language: unsupported
         files: \.(jsx?|mjs)$ # *.js, *.jsx, *.mjs
 
       - id: prettier
         name: prettier
         entry: node_modules/.bin/prettier --write --ignore-unknown
-        language: node
+        language: unsupported
         files: \.(jsx?|mjs)$
