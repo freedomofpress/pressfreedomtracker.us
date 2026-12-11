@@ -13,3 +13,4 @@ import "./detailsTable";
 import "./ArticleLoader";
 import "./articleScroller";
 import "./mailchimpSubscribeForm";
+import "./shareDropdown";
