@@ -70,9 +70,7 @@ def fetch_sheet_data(source: PrepubSource):
 
 def parse_date(text: str) -> DateParseResult:
     try:
-        # .date() discards the naive datetime strptime() produces, so it's
-        # never exposed as a naive datetime; DTZ007 doesn't apply here.
-        parsed = datetime.strptime(text, "%m/%d/%Y").date()  # noqa: DTZ007
+        parsed = datetime.strptime(text, "%m/%d/%Y").date()
         return DateParseResult(
             value=parsed, precision=PrepublicationIncident.DatePrecision.DAY
         )
@@ -80,8 +78,7 @@ def parse_date(text: str) -> DateParseResult:
         pass
 
     try:
-        # Same as above: only the date component is kept.
-        parsed = datetime.strptime(text, "%m/%Y").date()  # noqa: DTZ007
+        parsed = datetime.strptime(text, "%m/%Y").date()
         return DateParseResult(
             value=parsed, precision=PrepublicationIncident.DatePrecision.MONTH
         )
