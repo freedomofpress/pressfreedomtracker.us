@@ -1,0 +1,31 @@
+{% load icon share_tags %}
+{% if option.kind == "link" %}
+	{% share_intent option.key final_title final_url as share_href %}
+	<a
+		class="{% if in_menu %}share-link{% else %}btn share-button {{ final_button_class }}{% endif %}"
+		{% if in_menu %}role="menuitem"{% endif %}
+		href="{{ share_href }}"
+		target="_blank"
+		rel="noopener"
+		aria-label="{{ option.aria_label }}"
+	>
+		<span class="share-icon">{% icon option.icon width=24 height=24 %}</span>
+		<span class="text">{{ option.label }}</span>
+	</a>
+{% else %}
+	<button
+		type="button"
+		class="{% if in_menu %}share-link{% else %}btn share-button {{ final_button_class }}{% endif %} js-share-{{ option.kind }}"
+		{% if in_menu %}role="menuitem"{% endif %}
+		{% if option.kind == "mastodon" %}data-mastodon-share-text="{% share_intent 'mastodon' final_title final_url %}"{% endif %}
+		aria-label="{{ option.aria_label }}"
+	>
+		{% if option.kind == "copy" %}
+			<span class="icon-copy share-icon">{% icon option.icon width=24 height=24 %}</span>
+			<span class="icon-done share-icon hidden">{% icon 'done' width=24 height=24 %}</span>
+		{% else %}
+			<span class="share-icon">{% icon option.icon width=24 height=24 %}</span>
+		{% endif %}
+		<span class="text">{{ option.label }}</span>
+	</button>
+{% endif %}

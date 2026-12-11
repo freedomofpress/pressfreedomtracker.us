@@ -1,0 +1,135 @@
+@use "../colors";
+@use "../typography";
+
+share-dropdown {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 1rem;
+
+	@media print {
+		display: none;
+	}
+
+	.share-button {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+
+		// .btn outlines on :focus, which would show the ring after a mouse
+		// dismissal because closing the menu refocuses the toggle.
+		&:focus:not(:focus-visible) {
+			outline: none;
+		}
+
+		.share-icon {
+			color: currentColor;
+		}
+
+		.icon path {
+			fill: currentColor;
+		}
+	}
+
+	.share-button-toggle[aria-expanded="true"] {
+		&.btn-secondary,
+		&.btn-ghost {
+			color: colors.$white;
+
+			&::before {
+				right: 0;
+			}
+		}
+	}
+
+	.share-menu {
+		width: 240px;
+		padding: 0;
+		margin: 0;
+		border: none;
+		background-color: colors.$white;
+		box-shadow: 0 0 20px 0 rgb(0, 0, 0, 0.1);
+		inset: unset;
+		position: initial;
+
+		@media print {
+			display: none;
+		}
+
+		&::backdrop {
+			background-color: transparent;
+		}
+
+		ul {
+			list-style: none;
+			margin: 0;
+			padding: 0;
+		}
+	}
+
+	.share-link {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+		box-sizing: border-box;
+		width: 100%;
+		background: none;
+		border: none;
+		padding: 0.5rem calc(1rem + 1px); // +1px accounts for a thicker border on hover
+		border-left: 1px solid colors.$gray-border;
+		border-right: 1px solid colors.$gray-border;
+		border-bottom: 1px solid colors.$gray-border;
+		color: colors.$black;
+		text-decoration: none;
+		font-family: var(--font-base);
+		font-size: typography.$font-size-small-p;
+		line-height: inherit;
+		cursor: pointer;
+		text-align: left;
+
+		&:hover {
+			padding-left: 1rem;
+			background-color: colors.$tag-inactive-bg;
+			text-decoration: none;
+			outline: none;
+			border-left: 2px solid colors.$black;
+		}
+
+		&:focus,
+		&:focus-visible {
+			outline: 3px solid colors.$black;
+			outline-offset: -3px;
+		}
+	}
+
+	// Show a top border on menu except when focus-visible
+	.share-menu ul > li:first-child .share-link {
+		border-top: 1px solid colors.$gray-border;
+
+		&:focus,
+		&:focus-visible {
+			border-top: 1px solid transparent;
+		}
+	}
+
+	.share-icon {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 18px;
+		height: 18px;
+		border-radius: 100%;
+		flex-shrink: 0;
+		color: colors.$black;
+	}
+
+	.show-js-only {
+		html.no-js & {
+			display: none;
+		}
+	}
+
+	.hidden {
+		display: none;
+	}
+}

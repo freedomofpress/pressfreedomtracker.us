@@ -13,4 +13,15 @@
 		margin-bottom: 3.25rem;
 		flex-direction: row;
 	}
+
+	&__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 1rem;
+
+		@include responsive.tablet-up {
+			margin-left: auto;
+		}
+	}
 }

@@ -1,0 +1,11 @@
+<svg
+	xmlns="http://www.w3.org/2000/svg"
+	width="{% firstof width '48' %}"
+	height="{% firstof height '48' %}"
+	fill="none"
+	aria-hidden="{{ aria_hidden | default:'true' }}"
+	class="icon {{ class }}"
+	viewBox="0 0 48 48"
+>
+	<path fill="#000" d="m17.6 31.81-7-7c-.78-.78-2.02-.78-2.8 0s-.78 2.02 0 2.8l8.38 8.38c.78.78 2.04.78 2.82 0l21.2-21.18c.78-.78.78-2.02 0-2.8s-2.02-.78-2.8 0z"/>
+</svg>
