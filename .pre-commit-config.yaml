@@ -1,9 +1,3 @@
-# Pinned so node hooks don't install nodejs.org's "latest", which can be a
-# pre-release that nodeenv fails to parse. Must stay in step with NODE_IMAGE in
-# ci/containers/Containerfile.
-default_language_version:
-  node: 26.10.0
-
 repos:
   - repo: https://github.com/adamchainz/django-upgrade
     rev: 1.33.0
@@ -53,41 +47,30 @@ repos:
         # Keep in sync with `png_paths` in the justfile
         files: '^common/static/logos/'
 
-  - repo: https://github.com/kytta/mirrors-svgo
-    rev: v4.1.0
+  - repo: local
     hooks:
       - id: svgo
+        name: svgo
+        entry: node_modules/.bin/svgo
+        language: unsupported
+        types: [svg]
         # Keep in sync with `svg_paths` in the justfile
         files: '^client/common/icons/'
 
-  - repo: https://github.com/thibaudcolas/pre-commit-stylelint
-    rev: v18.1.0
-    hooks:
       - id: stylelint
+        name: stylelint
+        entry: node_modules/.bin/stylelint
+        language: unsupported
         files: \.scss$
-        additional_dependencies:
-          - stylelint
-          - stylelint-config-standard-scss
 
-  - repo: https://github.com/pre-commit/mirrors-eslint
-    rev: v10.15.0
-    hooks:
       - id: eslint
+        name: eslint
+        entry: node_modules/.bin/eslint
+        language: unsupported
         files: \.(jsx?|mjs)$ # *.js, *.jsx, *.mjs
-        types: [file]
-        additional_dependencies:
-          - eslint@10.15.0
-          - '@eslint/js@10.0.1'
-          - eslint-plugin-import@2.32.0
-          - eslint-plugin-jsx-a11y@6.10.2
-          - eslint-plugin-react@7.37.5
-          - eslint-plugin-react-hooks@7.1.1
-          - globals@17.14.0
 
-  - repo: https://github.com/JoC0de/pre-commit-prettier
-    rev: v3.10.1
-    hooks:
       - id: prettier
+        name: prettier
+        entry: node_modules/.bin/prettier --write --ignore-unknown
+        language: unsupported
         files: \.(jsx?|mjs)$
-        additional_dependencies:
-          - prettier
