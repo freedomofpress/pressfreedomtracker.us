@@ -186,6 +186,27 @@
 	</details>
 
 	<hr/>
+	<details id="share" open>
+		<summary><h2 class="heading">Share</h2></summary>
+		<p>
+			Options, props, and the keys accepted by <code>pinned</code> and <code>exclude</code>
+			are documented in <code>common/_share_dropdown.html</code>.
+		</p>
+		<code>
+			&lbrace;% include 'common/_share_dropdown.html' with unique_name="styleguide_default" share_title="Styleguide" %&rbrace; :
+			{% include 'common/_share_dropdown.html' with unique_name="styleguide_default" share_title="Styleguide" %}
+		</code>
+		<code>
+			&lbrace;% include 'common/_share_dropdown.html' with unique_name="styleguide_pinned" share_title="Styleguide" pinned="copy,bluesky" exclude="print" %&rbrace; :
+			{% include 'common/_share_dropdown.html' with unique_name="styleguide_pinned" share_title="Styleguide" pinned="copy,bluesky" exclude="print" %}
+		</code>
+		<code>
+			&lbrace;% include 'common/_share_dropdown.html' with unique_name="styleguide_ghost" share_title="Styleguide" button_class="btn-ghost" position="top" %&rbrace; :
+			{% include 'common/_share_dropdown.html' with unique_name="styleguide_ghost" share_title="Styleguide" button_class="btn-ghost" position="top" %}
+		</code>
+	</details>
+
+	<hr/>
 	<details id="category-icons" open>
 		<summary><h2 class="heading">Category Icons</h2></summary>
 		<p>The symbol and the text are independent of the HTML element. So for instance,

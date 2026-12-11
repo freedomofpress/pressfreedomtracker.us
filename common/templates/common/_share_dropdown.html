@@ -1,0 +1,58 @@
+{% load icon share_tags %}
+
+{% comment %}
+
+	Props:
+	- button_class (string): Pass in existing classes like "btn-ghost". Default: "btn-secondary".
+	- unique_name (string): Gets appended to the share-button-toggle id to keep multiple instances self-contained.
+	- position (string): Control popover position with "auto"|"top"|"bottom". Defaults to "auto".
+	- share_title (string): Custom title for sharing. Defaults to page.title.
+	- share_url (string): Custom URL for sharing. Defaults to page.get_full_url.
+	- pinned (string): Comma-separated option keys shown as buttons beside the dropdown instead of in it, e.g. "copy,bluesky".
+	- exclude (string): Comma-separated option keys to leave out entirely, e.g. "print".
+
+	Option keys are defined in SHARE_OPTIONS in common/templatetags/share_tags.py.
+
+	Example:
+	{% include "common/_share_dropdown.html" with button_class="btn-ghost" unique_name="article_header_share"
+	position="bottom" pinned="copy,bluesky" %}
+
+{% endcomment %}
+
+{% comment %} firstof escapes the value it stores ("&" becomes "&amp;" in share intents). Output is still escaped. {% endcomment %}
+{% autoescape off %}
+	{% firstof share_title page.title as final_title %}
+	{% firstof share_url page.get_full_url request.build_absolute_uri as final_url %}
+{% endautoescape %}
+{% share_options pinned=pinned exclude=exclude as options %}
+{% firstof button_class "btn-secondary" as final_button_class %}
+
+
+<share-dropdown
+	data-position="{% if position %}{{ position }}{% else %}auto{% endif %}"
+	data-share-title="{{ final_title }}"
+	data-share-url="{{ final_url }}"
+>
+	{% for option in options.pinned %}
+		<span class="share-pinned{% if option.js_only %} show-js-only{% endif %}">
+			{% include "common/_share_option.html" with in_menu=False %}
+		</span>
+	{% endfor %}
+    <button class="btn share-button share-button-toggle {{ final_button_class }}"
+        id="share-button-toggle-{{ unique_name }}" popovertarget="share-menu-{{ unique_name }}"
+        aria-controls="share-menu-{{ unique_name }}" aria-expanded="false" aria-haspopup="true"
+        aria-label="Share this page">
+        <span>Share</span>{% icon "caret" width=16.8 height=16.8 %}
+    </button>
+    <div id="share-menu-{{ unique_name }}" popover="auto" role="menu"
+        aria-labelledby="share-button-toggle-{{ unique_name }}" class="share-menu">
+        <ul role="none">
+			{% for option in options.menu %}
+				<li role="none"{% if option.js_only %} class="show-js-only"{% endif %}>
+					{% include "common/_share_option.html" with in_menu=True %}
+				</li>
+			{% endfor %}
+        </ul>
+    </div>
+    <div data-live-region-for="js-share-copy" class="sr-only" aria-live="polite"></div>
+</share-dropdown>
