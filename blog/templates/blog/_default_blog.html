@@ -2,6 +2,12 @@
 
 <h1 class="article-title" id="title">{{ page.title }}</h1>
 
+<section class="incident-tags">
+	<div class="incident-tags__actions">
+		{% include "common/_share_dropdown.html" with unique_name="article_header_share" position="bottom" %}
+	</div>
+</section>
+
 <article class="article-content">
 	<!-- Details table-->
 	{% include "blog/_details_table.html" with blog=page only %}
