@@ -206,7 +206,9 @@ class IncidentPageUpdates(models.Model):
 
 class IncidentCategorization(Orderable):
     incident_page = ParentalKey("incident.IncidentPage", related_name="categories")
-    category = ParentalKey("common.CategoryPage", related_name="incidents")
+    category = models.ForeignKey(
+        "common.CategoryPage", on_delete=models.CASCADE, related_name="incidents"
+    )
 
     @property
     def summary(self):
