@@ -140,6 +140,20 @@ class TestIncidentCategorization(TestCase):
             f'"{incident}" in category "{category}"',
         )
 
+    def test_publishing_category_revision_does_not_change_its_incidents(self):
+        category = CategoryPageFactory()
+        revision = category.save_revision()
+        revision.content["incidents"] = []
+        revision.save(update_fields=["content"])
+        incident = IncidentPageFactory(categories=[category])
+
+        revision.publish()
+
+        self.assertQuerySetEqual(
+            category.incidents.values_list("incident_page", flat=True),
+            [incident.pk],
+        )
+
 
 class TestIncidentCharge(TestCase):
     def test_simple_summary(self):
