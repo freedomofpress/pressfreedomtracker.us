@@ -15,7 +15,7 @@ export default function Search({ data = [], selectedTags = [] }) {
 	// get a list of all categories
 	const categories = Object.keys(
 		data.reduce((categoryMap, incident) => {
-			incident.categories
+			(incident.categories ?? "")
 				.split(",")
 				.map((category) => category.trim())
 				.forEach((category) => {
