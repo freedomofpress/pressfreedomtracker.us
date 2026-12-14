@@ -21,17 +21,17 @@
 		"baseline widely available"
 	],
 	"overrides": {
-		"d3-color": "^3.1.0",
+		"d3-color": "^3.1.1",
 		"babel-preset-current-node-syntax": {
 			"@babel/core": "$@babel/core"
 		}
 	},
 	"devDependencies": {
-		"@babel/core": "^8.0.6",
-		"@babel/preset-env": "^8.0.6",
-		"@babel/preset-react": "^8.0.1",
+		"@babel/core": "^8.1.5",
+		"@babel/preset-env": "^8.1.5",
+		"@babel/preset-react": "^8.1.5",
 		"@eslint/js": "^9.39.5",
-		"@playwright/test": "1.63.0",
+		"@playwright/test": "1.65.2",
 		"@testing-library/react": "^16.3.3",
 		"babel-jest": "^30.5.2",
 		"babel-loader": "^10.1.1",
@@ -40,29 +40,29 @@
 		"eslint-plugin-jsx-a11y": "^6.10.2",
 		"eslint-plugin-react": "^7.37.5",
 		"eslint-plugin-react-hooks": "^7.1.1",
-		"globals": "^17.13.0",
+		"globals": "^17.15.0",
 		"jest": "^30.5.2",
 		"jest-environment-jsdom": "^30.5.2",
-		"prettier": "^3.9.9",
+		"prettier": "^3.10.2",
 		"resize-observer-polyfill": "^1.5.1",
-		"sass": "^1.105.1",
-		"sass-loader": "^17.0.1",
-		"stylelint": "^17.16.0",
-		"stylelint-config-standard-scss": "^17.0.0",
+		"sass": "^1.108.2",
+		"sass-loader": "^17.1.1",
+		"stylelint": "^18.1.0",
+		"stylelint-config-standard-scss": "^18.0.0",
 		"svgo": "4.1.0",
-		"webpack": "^5.111.1",
+		"webpack": "^5.113.0",
 		"webpack-bundle-tracker": "^3.2.4",
-		"webpack-cli": "^7.2.3"
+		"webpack-cli": "^7.3.1"
 	},
 	"dependencies": {
 		"@visx/responsive": "^4.0.0",
 		"canvg": "^4.0.1",
 		"classnames": "^2.5.1",
-		"d3": "^7.9.0",
+		"d3": "^7.9.2",
 		"lodash": "^4.18.0",
-		"react": "^19.3.0",
+		"react": "^19.3.1",
 		"react-animated-dataset": "github:freedomofpress/react-animated-dataset#nested-components",
-		"react-dom": "^19.3.0",
+		"react-dom": "^19.3.1",
 		"react-modal": "^3.16.3",
 		"topojson-client": "^3.1.0"
 	}

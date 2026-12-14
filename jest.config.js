@@ -10,6 +10,10 @@ module.exports = {
 		"^.+\\.(css|less|scss|sass|svg)$":
 			"<rootDir>/client/common/js/styleMock.js",
 	},
+	// Have Jest run .mjs through Babel too. (d3's entry point is .mjs.)
+	transform: {
+		"\\.[cm]?jsx?$": "babel-jest",
+	},
 	transformIgnorePatterns: [
 		"<rootDir>/node_modules/(?!d3|internmap|delaunator|robust-predicates|react-animated-dataset)",
 	],
