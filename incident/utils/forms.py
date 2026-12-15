@@ -137,6 +137,17 @@ class FilterForm(forms.Form):
                         [x[0], capfirst(x[1])] for x in choices.MAYBE_BOOLEAN
                     ]
 
+                if _type == "int":
+                    field = forms.CharField
+                    if units := item.get("units", ""):
+                        kwargs["label"] = f"{label} ({units})"
+                    kwargs["widget"] = forms.TextInput(
+                        attrs={
+                            "class": "text-field--single",
+                            "autocomplete": "off",
+                        },
+                    )
+
                 if field:
                     self.fields[name] = field(**kwargs)
                     field.field_type = _type
