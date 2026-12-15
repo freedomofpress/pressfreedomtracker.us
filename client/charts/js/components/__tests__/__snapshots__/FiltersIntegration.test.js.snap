@@ -672,6 +672,13 @@ exports[`renders FiltersIntegration with mocked data 1`] = `
             for="id_recently_updated"
           >
             Updated in the last
+            <span
+              class="sr-only"
+            >
+               (
+              days
+              )
+            </span>
           </label>
         </div>
         <div
