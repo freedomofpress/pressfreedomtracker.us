@@ -433,8 +433,8 @@ class IncidentExportRowTestCase(TestCase):
             (
                 "legal_orders",
                 (
-                    "subpoena for other (unknown as of 2024-01-04), "
-                    "subpoena for other (pending as of 2024-01-03)"
+                    "Subpoena for other (unknown as of 2024-01-04), "
+                    "Subpoena for other (pending as of 2024-01-03)"
                 ),
             ),
             ("updates", "(2024-01-05 03:04:05+00:00) Update A"),

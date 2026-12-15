@@ -146,7 +146,7 @@ class LegalOrder(ClusterableModel):
             status = self.get_status_display()
             date_text = date_text_template.format(date=self.date)
         info = self.get_information_requested_display()
-        order_type = self.get_order_type_display()
+        order_type = self.get_order_type_display().capitalize()
 
         parts = [order_type]
         if self.information_requested:
