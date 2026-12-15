@@ -129,8 +129,8 @@ export default function FilterSummary({ serializedFilters }) {
 					<button
 						onClick={() => clearFilter(filterKey)}
 						className="btn btn-tag"
-						aria-label={`Removes filter: ${restFilters[filterKey].replaceAll("_", " ").toLowerCase()}`}
 					>
+						<span className="sr-only">Removes filter: </span>
 						<span>{displayText(filterKey, restFilters[filterKey])}</span>
 						<span className="close-icon" />
 					</button>
