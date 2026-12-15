@@ -203,7 +203,10 @@ export function IntFilter({ name, label, value, units, handleFilterChange }) {
 	return (
 		<div className={"filters__field-row"}>
 			<div className={"filters__field-label"}>
-				<label htmlFor={id}>{label}</label>
+				<label htmlFor={id}>
+					{label}
+					{units && <span className="sr-only"> ({units})</span>}
+				</label>
 			</div>
 
 			<div className="filters__field-container">

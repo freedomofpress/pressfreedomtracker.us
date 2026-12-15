@@ -22,7 +22,7 @@ export default function FilterSummary({ serializedFilters }) {
 				: filter.absent_summary_name;
 		} else if (filter?.type == "int") {
 			if (filter?.units && filter?.unitsSingular) {
-				let units = value === 1 ? filter.unitsSingular : filter.units;
+				let units = value === "1" ? filter.unitsSingular : filter.units;
 				return `${filter.title}: ${value} ${units}`;
 			} else {
 				return `${filter.title}: ${value}`;
@@ -125,7 +125,7 @@ export default function FilterSummary({ serializedFilters }) {
 				</li>
 			))}
 			{Object.keys(restFilters).map((filterKey) => (
-				<li key={restFilters[filterKey]}>
+				<li key={filterKey}>
 					<button
 						onClick={() => clearFilter(filterKey)}
 						className="btn btn-tag"
