@@ -12,13 +12,7 @@
       "Edit(**/local_settings.py)",
       "Edit(**/tracker/settings/local.py)",
       "Edit(**/*.db)",
-      "Edit(**/*.sqlite3)",
-      "Write(**/.env)",
-      "Write(**/.env.*)",
-      "Write(**/local_settings.py)",
-      "Write(**/tracker/settings/local.py)",
-      "Write(**/*.db)",
-      "Write(**/*.sqlite3)"
+      "Edit(**/*.sqlite3)"
     ]
   }
 }
