@@ -47,13 +47,13 @@ class TestLegalOrder(TestCase):
     def test_simple_summary(self):
         self.assertEqual(
             self.legal_order.summary,
-            "subpoena for testimony about confidential source (pending as of 2022-01-01)",
+            "Subpoena for testimony about confidential source (pending as of 2022-01-01)",
         )
 
     def test_summarizes_based_on_most_recent_update_status(self):
         self.assertEqual(
             self.legal_order_with_updates.summary,
-            "subpoena for testimony about confidential source (objected to as of 2022-02-02)",
+            "Subpoena for testimony about confidential source (objected to as of 2022-02-02)",
         )
 
     def test_entries_are_ordered_by_date_ascending(self):
@@ -86,7 +86,7 @@ class TestLegalOrderWithUnknownDateUpdate(TestCase):
     def test_summarizes_based_on_most_recent_update_status(self):
         self.assertEqual(
             self.legal_order_with_updates.summary,
-            "subpoena for testimony about confidential source (objected to)",
+            "Subpoena for testimony about confidential source (objected to)",
         )
 
     def test_entries_are_ordered_by_date_ascending(self):
@@ -138,6 +138,20 @@ class TestIncidentCategorization(TestCase):
         self.assertEqual(
             str(categorization),
             f'"{incident}" in category "{category}"',
+        )
+
+    def test_publishing_category_revision_does_not_change_its_incidents(self):
+        category = CategoryPageFactory()
+        revision = category.save_revision()
+        revision.content["incidents"] = []
+        revision.save(update_fields=["content"])
+        incident = IncidentPageFactory(categories=[category])
+
+        revision.publish()
+
+        self.assertQuerySetEqual(
+            category.incidents.values_list("incident_page", flat=True),
+            [incident.pk],
         )
 
 
