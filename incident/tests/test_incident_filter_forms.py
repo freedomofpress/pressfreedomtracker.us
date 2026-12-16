@@ -200,6 +200,24 @@ class FilterFormTest(TestCase):
         self.assertIsInstance(form.fields.get(name).widget, forms.RadioSelect)
         self.assertEqual(form.fields.get(name).choices, capitalized)
 
+    def test_filter_type_int(self):
+        request = RequestFactory().get("/")
+        name = "recently_updated"
+        item = {
+            "filters": [
+                {
+                    "title": "Updated in the last",
+                    "type": "int",
+                    "name": name,
+                    "units": "days",
+                    "unitsSingular": "day",
+                }
+            ]
+        }
+        form = FilterForm(request.GET, data=item)
+
+        self.assertIsInstance(form.fields.get(name), forms.CharField)
+
     def test_get_filter_forms(self):
         request = RequestFactory().get("/")
         name = "categories"
