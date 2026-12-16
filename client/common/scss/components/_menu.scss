@@ -7,7 +7,7 @@
 	gap: 1rem;
 	background-color: transparent;
 	transition: background-color 350ms ease-out;
-	margin-top: 1rem;
+	padding-top: 1rem;
 	z-index: 1000;
 
 	@include responsive.constrain-to-desktop;
@@ -51,7 +51,7 @@
 
 		// fix for button not displaying iPad Pro
 		height: 3rem;
-		top: -0.5rem;
+		top: 0.5rem;
 		right: 1rem;
 		aspect-ratio: 1;
 	}
@@ -59,7 +59,7 @@
 	&[aria-expanded="true"] {
 		@include responsive.tablet-down {
 			background-image: url("../icons/icon-menu-close.svg");
-			top: -0.55rem;
+			top: 0.45rem;
 		}
 	}
 }
