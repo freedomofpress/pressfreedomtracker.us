@@ -1,9 +1,12 @@
 from django.test import TestCase
 
 from wagtail.models import Site
+from wagtail.rich_text import RichText
 
-from common.tests.factories import CategoryPageFactory
-from incident.api.serializers import CategorySerializer
+from common.tests.factories import CategoryPageFactory, CustomImageFactory
+from incident.api.serializers import CategorySerializer, ExportIncidentSerializer
+from incident.models import IncidentPage
+from incident.tests.factories import IncidentPageWithBodyFactory
 
 
 class CategorySerializerTest(TestCase):
@@ -26,3 +29,34 @@ class CategorySerializerTest(TestCase):
             self.category.url,
             result.data["methodology"],
         )
+
+
+class IncidentListSerializerTestCase(TestCase):
+    def test_converts_bodies_in_bulk(self):
+        # Shared image for incidents, so the bulk lookup sees it repeated
+        shared_image = CustomImageFactory()
+        for _ in range(3):
+            IncidentPageWithBodyFactory(
+                body__0__rich_text=RichText("<p>Text</p>"),
+                body__1__image=shared_image,
+                body__2__aligned_image__caption=RichText("Caption"),
+                body__3__image__image__title="Own image",
+            )
+
+        expected = {
+            incident.title: str(incident.body)
+            for incident in IncidentPage.objects.all()
+        }
+
+        # Create one incident and serialize it, it should be 2 queries, one for
+        # the incidents and one for the shared image
+        incidents = list(IncidentPage.objects.all())
+        serializer = ExportIncidentSerializer(
+            incidents, many=True, context={"requested_fields": {"title", "body"}}
+        )
+        with self.assertNumQueries(2):
+            rows = serializer.data
+
+        self.assertEqual({row["title"]: row["body"] for row in rows}, expected)
+        for body in expected.values():
+            self.assertEqual(body.count("<img"), 3)
