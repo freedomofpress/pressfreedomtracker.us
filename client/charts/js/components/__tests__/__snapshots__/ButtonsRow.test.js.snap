@@ -13,26 +13,34 @@ exports[`renders ButtonsRow with mocked data 1`] = `
     <div
       style="margin-left: 10px;"
     >
-      <button
-        class="btn btn-bordered"
-        style="margin-bottom: 3px; background-color: white; color: black; cursor: pointer; min-width: 50px;"
+      <span
+        style="display: inline-block;"
       >
-        <p
-          style="margin: 0px; font-family: var(--font-base); font-size: 14px; font-weight: 500;"
+        <button
+          class="btn btn-bordered"
+          style="margin-bottom: 3px; background-color: white; color: black; cursor: pointer; min-width: 50px;"
         >
-          test1
-        </p>
-      </button>
-      <button
-        class="btn btn-bordered"
-        style="margin-bottom: 3px; background-color: white; color: black; cursor: pointer; min-width: 50px;"
+          <p
+            style="margin: 0px; font-family: var(--font-base); font-size: 14px; font-weight: 500;"
+          >
+            test1
+          </p>
+        </button>
+      </span>
+      <span
+        style="display: inline-block;"
       >
-        <p
-          style="margin: 0px; font-family: var(--font-base); font-size: 14px; font-weight: 500;"
+        <button
+          class="btn btn-bordered"
+          style="margin-bottom: 3px; background-color: white; color: black; cursor: pointer; min-width: 50px;"
         >
-          test2
-        </p>
-      </button>
+          <p
+            style="margin: 0px; font-family: var(--font-base); font-size: 14px; font-weight: 500;"
+          >
+            test2
+          </p>
+        </button>
+      </span>
     </div>
   </div>
 </div>

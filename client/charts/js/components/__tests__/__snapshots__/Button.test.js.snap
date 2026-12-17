@@ -2,15 +2,19 @@
 
 exports[`renders Button with mocked data 1`] = `
 <div>
-  <button
-    class="btn btn-bordered"
-    style="margin-bottom: 3px; background-color: white; color: black; cursor: pointer; min-width: 50px;"
+  <span
+    style="display: inline-block;"
   >
-    <p
-      style="margin: 0px; font-family: var(--font-base); font-size: 14px; font-weight: 500;"
+    <button
+      class="btn btn-bordered"
+      style="margin-bottom: 3px; background-color: white; color: black; cursor: pointer; min-width: 50px;"
     >
-      test
-    </p>
-  </button>
+      <p
+        style="margin: 0px; font-family: var(--font-base); font-size: 14px; font-weight: 500;"
+      >
+        test
+      </p>
+    </button>
+  </span>
 </div>
 `;

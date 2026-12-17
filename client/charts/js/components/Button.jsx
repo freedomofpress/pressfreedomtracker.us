@@ -16,6 +16,8 @@ export default function Button({
 }) {
 	const [hovered, setHovered] = React.useState(false);
 	const [tooltipPosition, setTooltipPosition] = React.useState({ x: 0, y: 0 });
+	const tooltipId = React.useId();
+	const tooltipShown = hovered && !selectable && tooltipIfUnselectable;
 
 	const updateTooltipPosition = (MouseEvent) => {
 		setTooltipPosition({ x: MouseEvent.clientX, y: MouseEvent.clientY });
@@ -23,8 +25,9 @@ export default function Button({
 
 	return (
 		<>
-			{hovered && !selectable && tooltipIfUnselectable && (
+			{tooltipShown && (
 				<Tooltip
+					id={tooltipId}
 					x={tooltipPosition.x}
 					y={tooltipPosition.y}
 					content={
@@ -40,27 +43,11 @@ export default function Button({
 					}
 				/>
 			)}
-			<button
-				className="btn btn-bordered"
-				style={{
-					marginBottom: 3,
-					backgroundColor:
-						selected || (hovered && selectable) ? "black" : "white",
-					color:
-						selected || (hovered && selectable)
-							? "white"
-							: selectable
-								? "black"
-								: "grey",
-					cursor: selectable ? "pointer" : "default",
-					minWidth: 50,
-				}}
+			{/* React ignores onMouseEnter and onMouseMove on a disabled button, so
+			disabled tooltip handling lives in a span wrapper */}
+			<span
+				style={{ display: "inline-block" }}
 				onMouseMove={updateTooltipPosition}
-				onClick={() => {
-					if (selectable) {
-						onClick();
-					}
-				}}
 				onMouseEnter={(e) => {
 					updateTooltipPosition(e);
 					setHovered(true);
@@ -69,17 +56,37 @@ export default function Button({
 					setHovered(false);
 				}}
 			>
-				<p
+				<button
+					className="btn btn-bordered"
+					disabled={!selectable}
+					aria-describedby={tooltipShown ? tooltipId : undefined}
 					style={{
-						margin: 0,
-						fontFamily: textStyle.fontFamily,
-						fontSize: textStyle.fontSize,
-						fontWeight: textStyle.fontWeight,
+						marginBottom: 3,
+						backgroundColor:
+							selected || (hovered && selectable) ? "black" : "white",
+						color:
+							selected || (hovered && selectable)
+								? "white"
+								: selectable
+									? "black"
+									: "grey",
+						cursor: selectable ? "pointer" : "default",
+						minWidth: 50,
 					}}
+					onClick={onClick}
 				>
-					{label}
-				</p>
-			</button>
+					<p
+						style={{
+							margin: 0,
+							fontFamily: textStyle.fontFamily,
+							fontSize: textStyle.fontSize,
+							fontWeight: textStyle.fontWeight,
+						}}
+					>
+						{label}
+					</p>
+				</button>
+			</span>
 		</>
 	);
 }
