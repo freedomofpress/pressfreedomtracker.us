@@ -8,10 +8,12 @@ from django.test import TestCase
 from django.test.utils import CaptureQueriesContext
 
 from wagtail.models import Site
+from wagtail.rich_text import RichText
 
 from common.tests.factories import (
     CategoryPageFactory,
     CommonTagFactory,
+    CustomImageFactory,
     PersonPageFactory,
 )
 from incident import choices
@@ -31,6 +33,7 @@ from incident.tests.factories import (
     IncidentIndexPageFactory,
     IncidentLinkFactory,
     IncidentPageFactory,
+    IncidentPageWithBodyFactory,
     IncidentUpdateFactory,
     InstitutionFactory,
     JournalistFactory,
@@ -210,28 +213,36 @@ class IncidentExportQueryCountTestCase(TestCase):
         site = Site.objects.get(is_default_site=True)
         self.incident_index = IncidentIndexPageFactory.build(slug="incidents")
         site.root_page.add_child(instance=self.incident_index)
-        self.export_url = self.incident_index.get_full_url() + "export/?format=json"
+        self.export_url = self.incident_index.get_full_url() + "export/?format=csv"
+        self.shared_image = CustomImageFactory()
 
     def create_incident(self):
-        incident = IncidentPageFactory(
+        incident = IncidentPageWithBodyFactory(
             journalist_targets=2,
             authors=PersonPageFactory.create_batch(2),
+            body__0__image=self.shared_image,
+            body__1__aligned_image__caption=RichText("Caption"),
         )
         IncidentChargeWithUpdatesFactory(incident_page=incident)
         LegalOrderWithUpdatesFactory(incident_page=incident)
+        # Pre-seed the image renditions the export uses up front
+        incident.refresh_from_db()
+        str(incident.body)
+        incident.teaser_image.get_rendition("fill-1330x880")
 
     def test_query_count_does_not_grow_with_incidents(self):
         # Get the number of queries that a single incident requires on export
         self.create_incident()
         with CaptureQueriesContext(connection) as single:
-            self.client.get(self.export_url)
+            # The CSV is streamed, so its queries only run as getvalue() reads it.
+            self.client.get(self.export_url).getvalue()
 
         # Create more incidents and then assert that they use no more queries
         # than the single incident did
         self.create_incident()
         self.create_incident()
         with self.assertNumQueries(len(single)):
-            self.client.get(self.export_url)
+            self.client.get(self.export_url).getvalue()
 
 
 class ExportIncidentSerializerTestCase(TestCase):

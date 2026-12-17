@@ -1,3 +1,5 @@
+from django.db import models
+
 from wagtail.rich_text import expand_db_html
 
 from drf_spectacular.types import OpenApiTypes
@@ -5,6 +7,7 @@ from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 
 from incident import choices
+from incident.models import IncidentPage
 
 
 class RichTextCharField(serializers.CharField):
@@ -136,7 +139,37 @@ class VariableFieldSerializer(serializers.Serializer):
                 self.fields.pop(field_name)
 
 
+class IncidentListSerializer(serializers.ListSerializer):
+    def to_representation(self, data):
+        return list(self.iter_representation(data))
+
+    def iter_representation(self, data):
+        # Return a generator version of to_representation that converts
+        # incident "body" fields in bulk if the body field is being
+        # serialized.
+        incidents = data.all() if isinstance(data, models.manager.BaseManager) else data
+        if "body" in self.child.fields:
+            incidents = self.bulk_convert_bodies(incidents)
+        for incident in incidents:
+            yield self.child.to_representation(incident)
+
+    def bulk_convert_bodies(self, incidents):
+        # Convert incident "body" fields in bulk using the field's
+        # bulk_to_python over the entire set of blocks. This ensures that
+        # related and ChooserBlock lookups are performed together across
+        # all incidents in the set.
+        incidents = list(incidents)
+        stream_block = IncidentPage._meta.get_field("body").stream_block
+        values = stream_block.bulk_to_python([i.body.raw_data for i in incidents])
+        for incident, value in zip(incidents, values, strict=True):
+            incident.body = value
+        return incidents
+
+
 class BaseIncidentSerializer(VariableFieldSerializer):
+    class Meta:
+        list_serializer_class = IncidentListSerializer
+
     title = serializers.CharField()
     url = serializers.SerializerMethodField()
     first_published_at = serializers.DateTimeField()
