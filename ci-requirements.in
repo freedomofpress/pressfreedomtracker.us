@@ -1,4 +1,0 @@
-diff-cover>=11.0.5
-pygments>=2.21.0
-pytest>=9.2.0
-pytest-testinfra
