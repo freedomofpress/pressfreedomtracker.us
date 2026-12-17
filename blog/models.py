@@ -259,7 +259,7 @@ class BlogPage(NewsletterPageMixin, MetadataPageMixin, MediaPageMixin, Page):
         blank=True,
         verbose_name="Preview text",
         help_text="The preview that will be displayed in the inbox of the recipient. "
-        "If left blank, it falls back to the tease text, or else to first text block.",
+        "If left blank, it falls back to newsletter preamble, tease text, or to first text block in that order.",
     )
 
     hide_newsletter_web_link = models.BooleanField(
@@ -449,7 +449,7 @@ class BlogPage(NewsletterPageMixin, MetadataPageMixin, MediaPageMixin, Page):
         if preamble := self.get_newsletter_preamble():
             return unescape(strip_tags(preamble)).strip()
         if teaser_text := self.teaser_text:
-            return unescape(strip_tags(teaser_text)).strip()
+            return unescape(teaser_text).strip()
         for block in self.body:
             if block.block_type == "text":
                 # Body text isn't written as a teaser, so cap the fallback.

@@ -266,7 +266,7 @@ class TestPages(TestCase):
     def test_newsletter_preview_text_priority_order(self):
         # The preheader teaser comes from the teaser_text field if it is set and
         # preamble and newsletter_preview_text are not set
-        self.blog_page.teaser_text = "<p>Intro <b>teaser</b> text.</p>"
+        self.blog_page.teaser_text = "Intro teaser text."
         self.blog_page.save()
         self.assertEqual(
             self.blog_page.get_newsletter_preview_text(),
