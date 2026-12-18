@@ -7,6 +7,7 @@
 	{% if settings.common.SiteSettings.newsletter_subscription_page %}
 		<a href="{% pageurl settings.common.SiteSettings.newsletter_subscription_page %}" class="btn btn-primary">Sign up to the Newsletter</a>
 	{% endif %}
+	{% include "common/_share_dropdown.html" with unique_name="article_header_share" position="bottom" %}
 </div>
 
 <article class="article-content">

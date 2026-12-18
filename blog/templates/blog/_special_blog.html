@@ -48,6 +48,10 @@
 	</div>
 </div>
 
+<div class="article-share special-blog__share">
+	{% include "common/_share_dropdown.html" with unique_name="article_header_share" position="bottom" pinned="bluesky,copy" %}
+</div>
+
 <article class="article-content">
 
 	{% if page.introduction %}

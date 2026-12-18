@@ -17,10 +17,6 @@
 		&:hover {
 			background-color: colors.$accent-color;
 			color: colors.$black;
-
-			svg {
-				filter: invert(1);
-			}
 		}
 
 		&:focus {

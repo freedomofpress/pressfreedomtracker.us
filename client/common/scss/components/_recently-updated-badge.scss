@@ -23,6 +23,8 @@
 	}
 
 	&--arrow {
+		border: 3px solid colors.$black; // match height of nearby share buttons
+
 		&::before {
 			height: 14px;
 			background: transparent;
