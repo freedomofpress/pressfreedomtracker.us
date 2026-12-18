@@ -11,12 +11,12 @@
 			aria-label="{{ option.aria_label }}"
 		>
 			<span class="share-icon">{% icon option.icon width=24 height=24 %}</span>
-			{% if in_menu or not option.icon_only_when_pinned %}<span class="text">{{ option.label }}</span>{% endif %}
+			<span class="text{% if not in_menu and option.icon_only_when_pinned %} sr-only{% endif %}">{{ option.label }}</span>
 		</a>
 	{% else %}
 		<button
 			type="button"
-			class="{% if in_menu %}share-link{% else %}btn share-button {{ final_button_class }}{% endif %} js-share-{{ option.kind }}"
+			class="{% if in_menu %}share-link{% else %}btn share-button {{ final_button_class }}{% if option.icon_only_when_pinned %} share-button--icon-only{% endif %}{% endif %} js-share-{{ option.kind }}"
 			{% if in_menu %}role="menuitem"{% endif %}
 			{% if option.kind == "mastodon" %}data-mastodon-share-text="{% share_intent 'mastodon' final_title final_url %}"{% endif %}
 			aria-label="{{ option.aria_label }}"
@@ -27,7 +27,7 @@
 			{% else %}
 				<span class="share-icon">{% icon option.icon width=24 height=24 %}</span>
 			{% endif %}
-			<span class="text">{{ option.label }}</span>
+			<span class="text{% if not in_menu and option.icon_only_when_pinned %} sr-only{% endif %}">{{ option.label }}</span>
 		</button>
 	{% endif %}
 {% if option.analytics_action %}</analytics-event-tracker>{% endif %}
