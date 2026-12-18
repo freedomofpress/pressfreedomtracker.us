@@ -71,6 +71,20 @@ class ShareDropdownTemplateTestCase(TestCase):
             html.index("share-button-toggle"),
         )
 
+    def test_icon_only_option_drops_its_label_when_pinned(self):
+        html = self.render(pinned="bluesky")
+        pinned, menu = html.split("share-button-toggle", 1)
+
+        self.assertIn("share-button--icon-only", pinned)
+        self.assertNotIn(">Bluesky<", pinned)
+        self.assertNotIn("share-button--icon-only", menu)
+
+    def test_icon_only_option_keeps_its_label_in_the_menu(self):
+        html = self.render()
+
+        self.assertIn(">Bluesky<", html)
+        self.assertNotIn("share-button--icon-only", html)
+
     def test_options_are_wrapped_in_an_analytics_tracker(self):
         html = self.render()
 
