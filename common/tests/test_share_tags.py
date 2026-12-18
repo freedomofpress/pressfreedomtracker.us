@@ -70,3 +70,12 @@ class ShareDropdownTemplateTestCase(TestCase):
             html.index('aria-label="Share on Bluesky"'),
             html.index("share-button-toggle"),
         )
+
+    def test_options_are_wrapped_in_an_analytics_tracker(self):
+        html = self.render()
+
+        self.assertIn(
+            '<analytics-event-tracker category="Social Share" action="Share: Bluesky" '
+            'name="https://pressfreedomtracker.us/x/" value="1">',
+            html,
+        )

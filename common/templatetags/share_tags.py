@@ -13,6 +13,7 @@ class ShareOption:
     label: str
     icon: str
     aria_label: str
+    analytics_action: str | None = None
     kind: str = "link"
 
     @property
@@ -26,6 +27,7 @@ SHARE_OPTIONS = (
         label="Copy link",
         icon="content-copy",
         aria_label="Copy link to clipboard",
+        analytics_action="Share: Copy URL",
         kind="copy",
     ),
     ShareOption(
@@ -33,42 +35,49 @@ SHARE_OPTIONS = (
         label="Email",
         icon="email",
         aria_label="Share via email",
+        analytics_action="Share: Email",
     ),
     ShareOption(
         key="bluesky",
         label="Bluesky",
         icon="bluesky",
         aria_label="Share on Bluesky",
+        analytics_action="Share: Bluesky",
     ),
     ShareOption(
         key="twitter",
         label="X/Twitter",
         icon="twitter-x",
         aria_label="Share on X/Twitter",
+        analytics_action="Share: X/Twitter",
     ),
     ShareOption(
         key="whatsapp",
         label="WhatsApp",
         icon="whatsapp",
         aria_label="Share on WhatsApp",
+        analytics_action="Share: WhatsApp",
     ),
     ShareOption(
         key="telegram",
         label="Telegram",
         icon="telegram",
         aria_label="Share on Telegram",
+        analytics_action="Share: Telegram",
     ),
     ShareOption(
         key="reddit",
         label="Reddit",
         icon="reddit",
         aria_label="Share on Reddit",
+        analytics_action="Share: Reddit",
     ),
     ShareOption(
         key="mastodon",
         label="Mastodon",
         icon="mastodon",
         aria_label="Share on Mastodon",
+        analytics_action="Share: Mastodon",
         kind="mastodon",
     ),
     ShareOption(
@@ -76,18 +85,21 @@ SHARE_OPTIONS = (
         label="LinkedIn",
         icon="linkedin",
         aria_label="Share on LinkedIn",
+        analytics_action="Share: LinkedIn",
     ),
     ShareOption(
         key="facebook",
         label="Facebook",
         icon="facebook",
         aria_label="Share on Facebook",
+        analytics_action="Share: Facebook",
     ),
     ShareOption(
         key="print",
         label="Print",
         icon="print",
         aria_label="Print this page",
+        analytics_action="Share: Print",
         kind="print",
     ),
     ShareOption(
