@@ -48,11 +48,9 @@
 	</div>
 </div>
 
-<section class="incident-tags special-blog__share">
-	<div class="incident-tags__actions">
-		{% include "common/_share_dropdown.html" with unique_name="article_header_share" position="bottom" pinned="bluesky,copy" %}
-	</div>
-</section>
+<div class="article-share special-blog__share">
+	{% include "common/_share_dropdown.html" with unique_name="article_header_share" position="bottom" pinned="bluesky,copy" %}
+</div>
 
 <article class="article-content">
 

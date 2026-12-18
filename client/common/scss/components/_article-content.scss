@@ -36,6 +36,18 @@
 	@include responsive.constrain-to-desktop;
 }
 
+.article-share {
+	display: flex;
+	margin-bottom: 2rem;
+
+	@include responsive.constrain-to-desktop;
+
+	@include responsive.tablet-up {
+		justify-content: flex-end;
+		margin-bottom: 3.25rem;
+	}
+}
+
 .article-actions {
 	text-align: right;
 	margin-top: 2rem;
