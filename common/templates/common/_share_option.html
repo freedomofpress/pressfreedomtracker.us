@@ -3,7 +3,7 @@
 	{% if option.kind == "link" %}
 		{% share_intent option.key final_title final_url as share_href %}
 		<a
-			class="{% if in_menu %}share-link{% else %}btn share-button {{ final_button_class }}{% endif %}"
+			class="{% if in_menu %}share-link{% else %}btn share-button {{ final_button_class }}{% if option.icon_only_when_pinned %} share-button--icon-only{% endif %}{% endif %}"
 			{% if in_menu %}role="menuitem"{% endif %}
 			href="{{ share_href }}"
 			target="_blank"
@@ -11,7 +11,7 @@
 			aria-label="{{ option.aria_label }}"
 		>
 			<span class="share-icon">{% icon option.icon width=24 height=24 %}</span>
-			<span class="text">{{ option.label }}</span>
+			{% if in_menu or not option.icon_only_when_pinned %}<span class="text">{{ option.label }}</span>{% endif %}
 		</a>
 	{% else %}
 		<button

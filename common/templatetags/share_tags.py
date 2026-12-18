@@ -15,6 +15,7 @@ class ShareOption:
     aria_label: str
     analytics_action: str | None = None
     kind: str = "link"
+    icon_only_when_pinned: bool = False
 
     @property
     def js_only(self):
@@ -43,6 +44,7 @@ SHARE_OPTIONS = (
         icon="bluesky",
         aria_label="Share on Bluesky",
         analytics_action="Share: Bluesky",
+        icon_only_when_pinned=True,
     ),
     ShareOption(
         key="twitter",

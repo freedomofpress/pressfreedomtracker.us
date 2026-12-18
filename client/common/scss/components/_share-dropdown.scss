@@ -1,6 +1,8 @@
 @use "../colors";
 @use "../typography";
 
+$share-icon-size: 18px;
+
 share-dropdown {
 	display: inline-flex;
 	flex-wrap: wrap;
@@ -29,6 +31,11 @@ share-dropdown {
 		.icon path {
 			fill: currentColor;
 		}
+	}
+
+	// Pads the icon out to the line height so the button matches the text buttons' height.
+	.share-button--icon-only {
+		padding: calc(0.5rem + (1lh - #{$share-icon-size}) / 2);
 	}
 
 	.share-button-toggle[aria-expanded="true"] {
@@ -116,8 +123,8 @@ share-dropdown {
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		width: 18px;
-		height: 18px;
+		width: $share-icon-size;
+		height: $share-icon-size;
 		border-radius: 100%;
 		flex-shrink: 0;
 		color: colors.$black;
