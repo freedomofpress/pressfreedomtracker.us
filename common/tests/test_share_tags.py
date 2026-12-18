@@ -1,7 +1,14 @@
+from dataclasses import replace
+from unittest.mock import patch
+
 from django.template.loader import render_to_string
 from django.test import TestCase
 
-from common.templatetags.share_tags import share_intent, share_options
+from common.templatetags.share_tags import (
+    SHARE_OPTIONS_BY_KEY,
+    share_intent,
+    share_options,
+)
 
 
 class ShareOptionsTestCase(TestCase):
@@ -71,19 +78,29 @@ class ShareDropdownTemplateTestCase(TestCase):
             html.index("share-button-toggle"),
         )
 
-    def test_icon_only_option_drops_its_label_when_pinned(self):
+    def test_icon_only_link_hides_its_label_when_pinned(self):
         html = self.render(pinned="bluesky")
-        pinned, menu = html.split("share-button-toggle", 1)
+        pinned = html.split("share-button-toggle", 1)[0]
 
         self.assertIn("share-button--icon-only", pinned)
-        self.assertNotIn(">Bluesky<", pinned)
-        self.assertNotIn("share-button--icon-only", menu)
+        self.assertIn('<span class="text sr-only">Bluesky</span>', pinned)
+
+    def test_icon_only_button_hides_its_label_when_pinned(self):
+        icon_only_copy = replace(
+            SHARE_OPTIONS_BY_KEY["copy"], icon_only_when_pinned=True
+        )
+        with patch.dict(SHARE_OPTIONS_BY_KEY, {"copy": icon_only_copy}):
+            html = self.render(pinned="copy")
+
+        self.assertIn("share-button--icon-only js-share-copy", html)
+        self.assertIn('<span class="text sr-only">Copy link</span>', html)
 
     def test_icon_only_option_keeps_its_label_in_the_menu(self):
         html = self.render()
 
-        self.assertIn(">Bluesky<", html)
+        self.assertIn('<span class="text">Bluesky</span>', html)
         self.assertNotIn("share-button--icon-only", html)
+        self.assertNotIn("text sr-only", html)
 
     def test_options_are_wrapped_in_an_analytics_tracker(self):
         html = self.render()
