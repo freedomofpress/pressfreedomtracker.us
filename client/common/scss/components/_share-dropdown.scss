@@ -38,7 +38,19 @@ share-dropdown {
 		padding: calc(0.5rem + (1lh - #{$share-icon-size}) / 2);
 	}
 
+	.share-button-toggle::after {
+		content: "";
+		width: 12px;
+		height: 7px;
+		background-color: currentColor;
+		mask: url("../icons/arrow-down.svg") center / contain no-repeat;
+		top: 1px;
+		left: -1px;
+		position: relative;
+	}
+
 	.share-button-toggle[aria-expanded="true"] {
+
 		&.btn-secondary,
 		&.btn-ghost {
 			color: colors.$white;
@@ -110,7 +122,7 @@ share-dropdown {
 	}
 
 	// Show a top border on menu except when focus-visible
-	.share-menu ul > li:first-child .share-link {
+	.share-menu ul>li:first-child .share-link {
 		border-top: 1px solid colors.$gray-border;
 
 		&:focus,
