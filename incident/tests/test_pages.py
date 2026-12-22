@@ -1577,6 +1577,41 @@ class IncidentPageTests(TestCase):
 
         self.assertNotEqual(incident1.unique_date, incident2.unique_date)
 
+    def test_copying_incident_generates_new_unique_date(self):
+        original = IncidentPageFactory(
+            parent=self.incident_index,
+            date=date(2020, 6, 16),
+            unique_date="2020-06-16-463",
+        )
+        original.save_revision()
+
+        draft_copy = original.copy(
+            update_attrs={"title": "Draft Incident", "slug": "draft-incident"},
+            keep_live=False,
+        )
+        live_copy = original.copy(
+            update_attrs={"title": "Live Incident", "slug": "live-incident"},
+            keep_live=True,
+        )
+
+        dates = {
+            original.unique_date,
+            draft_copy.unique_date,
+            live_copy.unique_date,
+        }
+        self.assertEqual(len(dates), 3)
+
+        self.assertTrue(draft_copy.unique_date.startswith("2020-06-16-"))
+        self.assertTrue(live_copy.unique_date.startswith("2020-06-16-"))
+        self.assertEqual(
+            draft_copy.latest_revision.content["unique_date"],
+            draft_copy.unique_date,
+        )
+        self.assertEqual(
+            live_copy.latest_revision.content["unique_date"],
+            live_copy.unique_date,
+        )
+
     def test_get_main_category_handles_categorization_without_category(self):
         incident = IncidentPage(title="No category")
         incident.categories.add(IncidentCategorization())
