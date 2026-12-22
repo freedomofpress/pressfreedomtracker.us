@@ -5,6 +5,10 @@ const header = document.querySelector(".header");
 if (navToggle) {
 	navToggle.addEventListener("click", () => {
 		if (topNavBar.dataset.visible === "false") {
+			topNavBar.style.setProperty(
+				"--mobile-nav-toggle-bottom",
+				`${navToggle.getBoundingClientRect().bottom}px`,
+			);
 			document.body.classList.add("overflow-hidden");
 			header.classList.add("menu-expanded");
 			topNavBar.dataset.visible = "true";
