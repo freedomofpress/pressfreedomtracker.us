@@ -2,6 +2,10 @@
 
 <h1 class="article-title" id="title">{{ page.title }}</h1>
 
+<div class="article-share">
+	{% include "common/_share_dropdown.html" with unique_name="article_header_share" position="bottom" pinned="bluesky,copy" %}
+</div>
+
 <article class="article-content">
 	<!-- Details table-->
 	{% include "blog/_details_table.html" with blog=page only %}

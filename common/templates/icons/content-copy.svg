@@ -1,0 +1,11 @@
+<svg
+	xmlns="http://www.w3.org/2000/svg"
+	width="{% firstof width '24' %}"
+	height="{% firstof height '24' %}"
+	fill="none"
+	aria-hidden="{{ aria_hidden | default:'true' }}"
+	class="icon {{ class }}"
+	viewBox="0 0 24 24"
+>
+	<path fill="currentColor" d="M16.91 0H3.817c-1.2 0-2.182.982-2.182 2.182v15.272h2.182V2.182H16.91zm3.272 4.364h-12C6.982 4.364 6 5.345 6 6.545v15.273C6 23.018 6.982 24 8.182 24h12c1.2 0 2.182-.982 2.182-2.182V6.545c0-1.2-.982-2.181-2.182-2.181m0 17.454h-12V6.545h12z"/>
+</svg>

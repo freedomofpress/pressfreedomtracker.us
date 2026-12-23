@@ -14,3 +14,4 @@ import "./ArticleLoader";
 import "./articleScroller";
 import "./mailchimpSubscribeForm";
 import "./analyticsEventTracker";
+import "./shareDropdown";
