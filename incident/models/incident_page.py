@@ -555,6 +555,9 @@ class IncidentPage(MetadataPageMixin, Page):
     date = models.DateField(null=True)
     unique_date = models.TextField(unique=True)
 
+    # A new unique_date will be generated for copies
+    exclude_fields_in_copy = ["unique_date"]
+
     exact_date_unknown = models.BooleanField(
         default=False,
         help_text="If checked, only the month and year of the incident will be displayed. The date above will be used in filtering by date.",
@@ -1091,7 +1094,7 @@ class IncidentPage(MetadataPageMixin, Page):
         context["category_details"] = self.get_category_details()
         return context
 
-    def full_clean(self, *args, **kwargs):
+    def _set_unique_date(self):
         if self.unique_date and self.unique_date[:10] != str(self.date):
             # if the date has been changed, only change the date part
             # of unique_date
@@ -1102,9 +1105,14 @@ class IncidentPage(MetadataPageMixin, Page):
             uuid_ = uuid.uuid1()
             self.unique_date = f"{self.date}-{uuid_}"
 
+    def full_clean(self, *args, **kwargs):
+        self._set_unique_date()
         super().full_clean(*args, **kwargs)
 
     def save(self, *args, **kwargs):
+        # There are codepaths (like copying a page as a draft) that save
+        # without calling full_clean()
+        self._set_unique_date()
         if self.state:
             self.latitude, self.longitude = get_city_coords(
                 self.city, self.state.abbreviation
