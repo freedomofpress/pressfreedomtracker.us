@@ -337,8 +337,8 @@ class IncidentExportViewSet(IncidentViewSet):
             return super().list(request, *args, **kwargs)
 
         queryset = self.filter_queryset(self.get_queryset())
-        serializer = self.get_serializer()
-        rows = (serializer.to_representation(incident) for incident in queryset)
+        serializer = self.get_serializer(many=True)
+        rows = serializer.iter_representation(queryset)
         response = StreamingHttpResponse(
             request.accepted_renderer.render(
                 rows, renderer_context=self.get_renderer_context()
