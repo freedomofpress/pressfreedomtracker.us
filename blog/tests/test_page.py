@@ -2,6 +2,7 @@ from unittest import mock
 
 from django.contrib.auth.models import Permission, User
 from django.contrib.contenttypes.models import ContentType
+from django.core.files.base import ContentFile
 from django.test import Client, TestCase
 from django.urls import reverse
 
@@ -9,8 +10,9 @@ import wagtail.blocks
 from wagtail.models import Site
 
 import defusedxml.ElementTree as ET
+import wagtail_factories
 
-from blog.models import BlogIndexPageFeature
+from blog.models import BlogIndexPageFeature, BlogPage
 from blog.wagtail_hooks import register_permissions
 from common.exceptions import ChartNotAvailable
 from common.models.charts import ChartSnapshot
@@ -341,6 +343,24 @@ class TestPages(TestCase):
         self.blog_page3.save()
         html = self.blog_page3.get_newsletter_html()
         self.assertNotIn("View this newsletter at pressfreedomtracker.us", html)
+
+    def test_newsletter_links_to_inline_pdf(self):
+        document = wagtail_factories.DocumentFactory(
+            file__from_file=ContentFile(b"%PDF-1.4", name="filing.pdf"),
+        )
+        page = BlogPageFactory(parent=self.index, slug="inline-pdf")
+        page.body = [("inline_pdf", {"document": document})]
+        page.lead_graphic = None
+        page.save()
+
+        html = page.get_newsletter_html()
+        self.assertIn(f'href="{page.get_base_url()}{document.url}"', html)
+        self.assertNotIn("<iframe", html)
+
+        # Deleting the document should drop the link, not leave a broken one
+        document.delete()
+        page = BlogPage.objects.get(pk=page.pk)
+        self.assertNotIn("View PDF", page.get_newsletter_html())
 
     def test_get_blog_page_vertical_bar_chart_meta_image(self):
         self.assertEqual(

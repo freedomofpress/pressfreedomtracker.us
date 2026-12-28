@@ -1,0 +1,11 @@
+{% load static %}
+{% if self.document %}
+<iframe
+  src="{% static 'pdf.js/web/viewer.html' %}?file={{ self.document.url }}"
+  frameborder="0"
+  class="inline-pdf"
+  title="{{ self.document.title }} (PDF)"
+  loading="lazy"
+>
+</iframe>
+{% endif %}

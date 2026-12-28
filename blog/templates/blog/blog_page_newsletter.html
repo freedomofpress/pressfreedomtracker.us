@@ -320,6 +320,15 @@
 							</a>
 						</mj-text>
 
+					{% elif block.block_type == "inline_pdf" %}
+						{% if block.value.document %}
+							<mj-text padding-bottom="8px">
+								<a href="{{ page.get_base_url }}{{ block.value.document.url }}" class="link-external">
+									View PDF &rarr;
+								</a>
+							</mj-text>
+						{% endif %}
+
 					{% elif block.block_type == "raw_html" %}
 						<mj-raw>{{ block.value }}</mj-raw>
 

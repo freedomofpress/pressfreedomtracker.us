@@ -1,0 +1,11 @@
+.inline-pdf {
+	margin-bottom: 1rem;
+	display: block;
+	width: 100%;
+
+	// Height fallback
+	height: 600px;
+
+	// Good height: PDF viewer will never be too big for your screen
+	height: 90vh;
+}
