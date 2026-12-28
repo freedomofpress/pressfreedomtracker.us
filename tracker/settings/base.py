@@ -138,6 +138,7 @@ SECURE_CONTENT_TYPE_NOSNIFF = True
 # Make the deployment's onion service name available to templates
 ONION_HOSTNAME = os.environ.get("DJANGO_ONION_HOSTNAME")
 
+X_FRAME_OPTIONS = "SAMEORIGIN"
 
 ROOT_URLCONF = "tracker.urls"
 

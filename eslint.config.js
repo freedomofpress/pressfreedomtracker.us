@@ -12,6 +12,7 @@ module.exports = defineConfig([
 		"**/coverage/",
 		"htmlcov/",
 		"chart_pregenerator/build/",
+		"common/static/pdf.js",
 		"static/",
 		".venv/",
 	]),

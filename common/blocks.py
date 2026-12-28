@@ -5,6 +5,7 @@ from django.forms.utils import ErrorList
 
 from wagtail import blocks
 from wagtail.blocks import StructBlockValidationError
+from wagtail.documents.blocks import DocumentChooserBlock
 from wagtail.embeds.blocks import EmbedBlock
 from wagtail.images.blocks import ImageChooserBlock
 from wagtail.rich_text import RichText
@@ -197,6 +198,25 @@ class TweetEmbedBlock(blocks.StructBlock):
             return [nh3.clean(tweet_content.html, tags=set())]
         else:
             return []
+
+
+class InlinePDFBlock(blocks.StructBlock):
+    document = DocumentChooserBlock(required=True)
+
+    class Meta:
+        template = "common/blocks/inline_pdf.html"
+        icon = "doc-full"
+        label = "Inline PDF"
+
+    def clean(self, value):
+        document = value.get("document")
+
+        if document and document.file_extension.lower() != "pdf":
+            raise StructBlockValidationError(
+                block_errors={"document": ErrorList(["Please choose a PDF document."])}
+            )
+
+        return super().clean(value)
 
 
 class AsideBlock(blocks.StructBlock):
