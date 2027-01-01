@@ -804,14 +804,14 @@ files = [
 
 [[package]]
 name = "diff-cover"
-version = "11.0.5"
+version = "12.1.2"
 description = "Run coverage and linting reports on diffs"
 optional = false
 python-versions = ">=3.11"
 groups = ["dev"]
 files = [
-    {file = "diff_cover-11.0.5-py3-none-any.whl", hash = "sha256:8249318eac961dffd034c6ec055b0cd975c4f2f4157430790816a696f19c4cd0"},
-    {file = "diff_cover-11.0.5.tar.gz", hash = "sha256:96713fb087a714c33c9a94ae8821cab3954b45b630e64fb39cca916c73b6da99"},
+    {file = "diff_cover-12.1.2-py3-none-any.whl", hash = "sha256:cdd568676f7405a4c18298ceb1f46ee1462541f8eabd81e56b9f70ec2ee7b4ac"},
+    {file = "diff_cover-12.1.2.tar.gz", hash = "sha256:a8488286c84a38f1bf7b3d9755475bb0e012faa883c190aeeb2cbc995c8f94c4"},
 ]
 
 [package.dependencies]
@@ -4810,4 +4810,4 @@ test = ["pytest"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.14,<3.15"
-content-hash = "34724814e03f0d8446b34fb0a64651000b952d2eda7d3bbf2850ddc4b948f6f9"
+content-hash = "cb66a5507efcbc72af509289a9aabd80eda7f727ef4d031beeb176670d59355a"
